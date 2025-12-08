@@ -121,7 +121,7 @@ export function CreatePinForm({ categories }: { categories: Category[] }) {
   useEffect(() => {
     setCategoryInput(categories[0]?.name ?? "");
     setCategorySlug(categories[0]?.slug ?? "");
-  }, []);
+  }, [categories]);
 
   return (
     <form

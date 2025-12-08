@@ -1,34 +1,33 @@
-'use client'
+"use client";
 
-import { useEffect, useState, useTransition } from 'react'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useState, useTransition } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export function SearchBar() {
-  const searchParams = useSearchParams()
-  const [term, setTerm] = useState(searchParams.get('q') ?? '')
-  const router = useRouter()
-  const pathname = usePathname()
-  const [isPending, startTransition] = useTransition()
-
-  useEffect(() => {
-    setTerm(searchParams.get('q') ?? '')
-  }, [searchParams])
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isPending, startTransition] = useTransition();
+  const [term, setTerm] = useState(searchParams.get("q") ?? "");
 
   const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     startTransition(() => {
-      const params = new URLSearchParams(searchParams.toString())
+      const params = new URLSearchParams(searchParams.toString());
       if (term.trim()) {
-        params.set('q', term.trim())
+        params.set("q", term.trim());
       } else {
-        params.delete('q')
+        params.delete("q");
       }
-      router.push(`${pathname}?${params.toString()}`)
-    })
-  }
+      router.push(`${pathname}?${params.toString()}`);
+    });
+  };
 
   return (
-    <form onSubmit={onSubmit} className="flex w-full items-center gap-2 rounded-full border bg-white px-4 py-2 shadow-sm">
+    <form
+      onSubmit={onSubmit}
+      className="flex w-full items-center gap-2 rounded-full border bg-white px-4 py-2 shadow-sm"
+    >
       <input
         className="w-full bg-transparent text-sm outline-none"
         placeholder="Search pins, categories, or descriptions..."
@@ -43,5 +42,5 @@ export function SearchBar() {
         Search
       </button>
     </form>
-  )
+  );
 }
