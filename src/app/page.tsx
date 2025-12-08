@@ -45,6 +45,14 @@ export default async function Home({ searchParams }: PageProps) {
             >
               Create pin
             </Link>
+            {session?.user?.id && (
+              <Link
+                href="/saved"
+                className="rounded-full border px-4 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+              >
+                Saved
+              </Link>
+            )}
             <AuthButtons />
           </div>
         </div>

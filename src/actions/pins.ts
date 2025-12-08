@@ -113,3 +113,22 @@ export async function getPinDetail(pinId: string) {
   })
   return pin
 }
+
+export async function getSavedPins(userId: string) {
+  const saves = await db.query.saves.findMany({
+    where: (fields, { eq }) => eq(fields.userId, userId),
+    with: {
+      pin: {
+        with: {
+          user: true,
+          category: true,
+          saves: true,
+        },
+      },
+    },
+  })
+
+  return saves
+    .map((save) => save.pin)
+    .filter(Boolean) as PinWithRelations[]
+}

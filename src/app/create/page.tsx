@@ -37,9 +37,6 @@ export default async function CreatePage() {
           <div>
             <CreatePinForm categories={categories} />
           </div>
-          <div className="space-y-4">
-            <CreateCategory />
-          </div>
         </div>
       </main>
     </div>

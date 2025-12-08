@@ -8,9 +8,14 @@ import { AuthButtons } from "@/components/auth-buttons";
 import { CommentForm } from "@/components/comment-form";
 import { SaveButton } from "@/components/save-button";
 
-export default async function PinDetailPage({ params }: { params: { id: string } }) {
+export default async function PinDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const { id } = await params;
   const session = await getServerSession(authOptions);
-  const pin = await getPinDetail(params.id);
+  const pin = await getPinDetail(id);
   if (!pin) return notFound();
 
   const isSaved = !!pin.saves.find((s) => s.userId === session?.user?.id);
@@ -20,7 +25,10 @@ export default async function PinDetailPage({ params }: { params: { id: string }
       <header className="sticky top-0 z-10 border-b bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2">
-            <Link href="/" className="text-sm font-semibold text-gray-700 hover:text-black">
+            <Link
+              href="/"
+              className="text-sm font-semibold text-gray-700 hover:text-black"
+            >
               ← Back
             </Link>
             <span className="text-xs uppercase text-gray-500">Pin detail</span>
@@ -47,8 +55,12 @@ export default async function PinDetailPage({ params }: { params: { id: string }
                 <p className="text-xs uppercase tracking-wide text-gray-500">
                   {pin.category?.name ?? pin.categorySlug}
                 </p>
-                <h1 className="text-2xl font-bold text-gray-900">{pin.title}</h1>
-                {pin.about && <p className="mt-2 text-sm text-gray-700">{pin.about}</p>}
+                <h1 className="text-2xl font-bold text-gray-900">
+                  {pin.title}
+                </h1>
+                {pin.about && (
+                  <p className="mt-2 text-sm text-gray-700">{pin.about}</p>
+                )}
                 {pin.destination && (
                   <a
                     href={pin.destination}
@@ -60,7 +72,11 @@ export default async function PinDetailPage({ params }: { params: { id: string }
                   </a>
                 )}
               </div>
-              <SaveButton pinId={pin.id} saved={isSaved} disabled={!session?.user} />
+              <SaveButton
+                pinId={pin.id}
+                saved={isSaved}
+                disabled={!session?.user}
+              />
             </div>
             <div className="flex items-center gap-3 rounded-xl border bg-gray-50 px-3 py-3">
               <div className="h-10 w-10 overflow-hidden rounded-full bg-gradient-to-br from-rose-100 to-orange-100">
@@ -75,13 +91,17 @@ export default async function PinDetailPage({ params }: { params: { id: string }
                 )}
               </div>
               <div>
-                <p className="text-sm font-semibold text-gray-900">{pin.user?.name ?? "Unknown"}</p>
+                <p className="text-sm font-semibold text-gray-900">
+                  {pin.user?.name ?? "Unknown"}
+                </p>
                 <p className="text-xs text-gray-500">Original poster</p>
               </div>
             </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-gray-900">Comments</h2>
+                <h2 className="text-lg font-semibold text-gray-900">
+                  Comments
+                </h2>
                 <span className="rounded-full bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-700">
                   {pin.comments.length} comments
                 </span>
@@ -104,7 +124,9 @@ export default async function PinDetailPage({ params }: { params: { id: string }
                       )}
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm font-semibold text-gray-900">{comment.user?.name ?? "User"}</p>
+                      <p className="text-sm font-semibold text-gray-900">
+                        {comment.user?.name ?? "User"}
+                      </p>
                       <p className="text-sm text-gray-700">{comment.body}</p>
                     </div>
                   </div>
@@ -118,7 +140,9 @@ export default async function PinDetailPage({ params }: { params: { id: string }
               {session?.user ? (
                 <CommentForm pinId={pin.id} />
               ) : (
-                <p className="text-sm text-gray-600">Sign in to add a comment.</p>
+                <p className="text-sm text-gray-600">
+                  Sign in to add a comment.
+                </p>
               )}
             </div>
           </div>

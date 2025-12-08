@@ -34,15 +34,17 @@ export function PinCard({
   return (
     <article className="group relative overflow-hidden rounded-3xl bg-white/90 shadow-sm ring-1 ring-gray-200/70 transition hover:-translate-y-1 hover:shadow-md">
       <div className="relative block aspect-[3/4] overflow-hidden">
-        <Image
-          src={pin.imageUrl}
-          alt={pin.title}
-          fill
-          className="object-cover transition duration-500 group-hover:scale-105"
-          sizes="(min-width: 1280px) 320px, (min-width: 768px) 45vw, 90vw"
-          priority={false}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/25 opacity-0 transition duration-300 group-hover:opacity-100" />
+        <Link href={`/pin/${pin.id}`} className="absolute inset-0 z-0 block">
+          <Image
+            src={pin.imageUrl}
+            alt={pin.title}
+            fill
+            className="object-cover transition duration-500 group-hover:scale-105"
+            sizes="(min-width: 1280px) 320px, (min-width: 768px) 45vw, 90vw"
+            priority={false}
+          />
+          <span className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/25 opacity-0 transition duration-300 group-hover:opacity-100" />
+        </Link>
         <div className="absolute left-0 right-0 top-0 flex items-start justify-between px-3 py-3 opacity-0 transition duration-200 group-hover:opacity-100">
           <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white">
             {pin.saves.length} saved
@@ -54,7 +56,7 @@ export function PinCard({
               handleSaveToggle();
             }}
             disabled={isPending || !currentUserId}
-            className={`pointer-events-auto rounded-full px-3 py-1 text-[11px] font-semibold text-white shadow-sm transition ${
+            className={`pointer-events-auto z-10 rounded-full px-3 py-1 text-[11px] font-semibold text-white shadow-sm transition cursor-pointer ${
               saved
                 ? "bg-emerald-600 hover:bg-emerald-700"
                 : "bg-rose-600 hover:bg-rose-700"
@@ -64,7 +66,7 @@ export function PinCard({
           </button>
         </div>
         {pin.destination && (
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-t from-black/55 via-black/20 to-transparent px-3 py-2 text-[12px] text-white opacity-0 transition duration-200 group-hover:opacity-100">
+          <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-t from-black/55 via-black/20 to-transparent px-3 py-2 text-[12px] text-white opacity-0 transition duration-200 group-hover:opacity-100">
             <span className="truncate">
               {pin.destination.length > 36
                 ? `${pin.destination.slice(0, 36)}...`
@@ -126,12 +128,6 @@ export function PinCard({
               </p>
             </div>
           </div>
-          <Link
-            href={`/pin/${pin.id}`}
-            className="rounded-full border border-gray-200 px-3 py-1 text-[11px] font-semibold text-gray-800 transition hover:bg-gray-50"
-          >
-            Open
-          </Link>
         </div>
       </div>
     </article>
